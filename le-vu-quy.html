@@ -1,0 +1,1341 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp Cưới - Anh Quốc & Thanh Xuyên - Lễ Vu Quy</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-red: #7A1C1C;
+      --dark-red: #521010;
+      --bg-cream: #FAF5EE;
+      --gold-accent: #C5A059;
+      --text-dark: #2C2222;
+      --text-muted: #6E5D5D;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      background: #fff;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-serif {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* HERO */
+    .hero-ribbon {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(
+        to top,
+        rgba(82, 16, 16, 0.65) 0%,
+        rgba(82, 16, 16, 0.25) 55%,
+        rgba(82, 16, 16, 0) 100%
+      );
+      padding: 46px 16px 24px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .hero-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 656 / 768;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .hero-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+    }
+
+    .hero-ribbon .wedding-word {
+      font-family: 'Great Vibes', cursive;
+      font-size: 48px;
+      line-height: 0.9;
+      color: #FFF8EB;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .hero-ribbon .couple-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+      line-height: 1.25;
+    }
+
+    .hero-ribbon .wedding-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: #F3D9B1;
+      margin-top: 6px;
+    }
+
+    /* QUOTE */
+    .quote-block {
+      padding: 28px 20px 18px;
+      text-align: center;
+      background: #fff;
+    }
+
+    .quote-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 20px;
+      color: var(--primary-red);
+      line-height: 1.45;
+      max-width: 360px;
+      margin: 0 auto 18px;
+    }
+
+    .vertical-line {
+      width: 1px;
+      height: 36px;
+      background-color: var(--primary-red);
+      margin: 0 auto;
+    }
+
+    /* MINI GALLERY */
+    .mini-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 0 6px 28px;
+      background: #fff;
+    }
+
+    .mini-gallery img {
+      width: 100%;
+      aspect-ratio: 656 / 768;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      border-radius: 2px;
+      background: #fff;
+    }
+
+    /* GENERAL SECTIONS */
+    section {
+      padding: 36px 24px;
+      text-align: center;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      color: var(--primary-red);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: var(--gold-accent);
+      margin: 0 auto 24px;
+    }
+
+    /* FAMILY */
+    .family-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 20px;
+      font-size: 13px;
+    }
+
+    .family-box {
+      background: var(--bg-cream);
+      padding: 16px 10px;
+      border-radius: 8px;
+      border: 1px solid #EADBC8;
+    }
+
+    .family-box h4 {
+      color: var(--primary-red);
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    /* EVENT */
+    .event-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--gold-accent);
+      border-radius: 12px;
+      padding: 24px 16px;
+      margin-bottom: 10px;
+    }
+
+    .event-time {
+      font-weight: 600;
+      color: var(--primary-red);
+      font-size: 15px;
+      margin: 8px 0;
+    }
+
+    .event-date-big {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--primary-red);
+      line-height: 1;
+      margin: 10px 0;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      padding: 8px 18px;
+      border: 1px solid var(--primary-red);
+      color: var(--primary-red);
+      background: transparent;
+      text-decoration: none;
+      border-radius: 20px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-red);
+      color: #fff;
+    }
+
+    .btn-gold {
+      display: inline-block;
+      padding: 8px 18px;
+      border: 1px solid var(--gold-accent);
+      background: var(--gold-accent);
+      color: #fff;
+      border-radius: 20px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-gold:hover {
+      background: #b08b43;
+      border-color: #b08b43;
+    }
+
+    /* COUPLE STORY */
+    .couple-story-section {
+      padding: 18px 20px 44px;
+      background: #fff;
+      text-align: center;
+    }
+
+    .polaroid-stage {
+      position: relative;
+      max-width: 440px;
+      margin: 0 auto 28px;
+      padding: 10px 6px 14px;
+    }
+
+    .polaroid-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .polaroid-row.top-row {
+      margin-bottom: -24px;
+    }
+
+    .polaroid-row.bottom-row {
+      padding-left: 16px;
+    }
+
+    .polaroid-frame {
+      width: 54%;
+      background: #fff;
+      padding: 8px;
+      border: 1px solid #EFEAE3;
+      box-shadow: 0 10px 24px rgba(44,34,34,0.14);
+      position: relative;
+      z-index: 1;
+    }
+
+    .polaroid-frame.left-tilt {
+      transform: rotate(-4.5deg);
+    }
+
+    .polaroid-frame.right-tilt {
+      transform: rotate(3.8deg);
+      z-index: 2;
+    }
+
+    .polaroid-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .role-label-box {
+      flex: 1;
+      text-align: left;
+      padding: 0 4px;
+      z-index: 3;
+    }
+
+    .role-label-box.groom-box {
+      padding-left: 8px;
+      margin-top: -16px;
+    }
+
+    .role-label-box.bride-box {
+      padding-top: 22px;
+    }
+
+    .role-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 36px;
+      color: var(--primary-red);
+      line-height: 1;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .role-name-groom {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 25px;
+      font-weight: 600;
+      color: var(--primary-red);
+      line-height: 1.15;
+    }
+
+    .role-name-bride {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--primary-red);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+    }
+
+    /* WAX SEAL */
+    .wax-seal-emblem {
+      position: absolute;
+      left: 50%;
+      top: 47%;
+      transform: translate(-50%, -50%);
+      width: 145px;
+      height: 125px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .wax-seal-emblem svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 4px 8px rgba(44,20,20,0.22));
+    }
+
+    .love-story-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--primary-red);
+      line-height: 1.55;
+      max-width: 410px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 400px) {
+      .role-script { font-size: 31px; }
+      .role-name-groom { font-size: 21px; }
+      .role-name-bride { font-size: 19px; }
+      .wax-seal-emblem {
+        width: 120px;
+        height: 104px;
+      }
+    }
+
+    /* RSVP */
+    .rsvp-section {
+      background-color: var(--primary-red);
+      color: #fff;
+    }
+
+    .rsvp-section .section-title {
+      color: #FFF8EB;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.95);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-dark);
+    }
+
+    .form-control:focus {
+      outline: 2px solid var(--gold-accent);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--gold-accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: 0.3s;
+      text-transform: uppercase;
+    }
+
+    .btn-submit:hover { background: #b08b43; }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* QR MODAL */
+    .qr-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0,0,0,0.65);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .qr-modal.open { display: flex; }
+
+    .qr-card {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      background: #fff;
+      border-radius: 14px;
+      border: 2px solid var(--gold-accent);
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.25);
+    }
+
+    .qr-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-cream);
+      color: var(--primary-red);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qr-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      color: var(--primary-red);
+      margin-bottom: 4px;
+    }
+
+    .qr-card .qr-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .qr-img-box {
+      width: 100%;
+      max-width: 260px;
+      margin: 0 auto 12px;
+      border: 1px solid #EADBC8;
+      border-radius: 10px;
+      padding: 8px;
+      background: #FAF5EE;
+    }
+
+    .qr-img-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+
+    /* AUTO SCROLL BUTTON */
+    .auto-scroll-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 99;
+      background: rgba(82,16,16,0.9);
+      color: #FFF8EB;
+      border: 1px solid var(--gold-accent);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    }
+
+    /* MUSIC BUTTON */
+    .music-btn {
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      z-index: 100;
+      background: rgba(82,16,16,0.92);
+      color: #FFF8EB;
+      border: 1px solid var(--gold-accent);
+      border-radius: 999px;
+      padding: 10px 15px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .music-btn.playing {
+      background: var(--gold-accent);
+      color: #fff;
+    }
+
+    .music-icon { font-size: 16px; }
+
+    /* WEDDING CALENDAR */
+    .calendar-wrapper {
+      padding: 30px 18px 15px;
+      background: #fff;
+      color: #8B1717;
+    }
+
+    .calendar-month {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 23px;
+      letter-spacing: 2px;
+      text-align: center;
+      margin: 15px 0 22px;
+      color: #8B1717;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      row-gap: 20px;
+      column-gap: 2px;
+    }
+
+    .calendar-grid .weekday {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 600;
+      padding-bottom: 15px;
+    }
+
+    .calendar-day {
+      position: relative;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      color: #8B1717;
+    }
+
+    .calendar-day .day-number {
+      position: relative;
+      z-index: 2;
+    }
+
+    .calendar-day.marked svg {
+      position: absolute;
+      width: 42px;
+      height: 40px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      overflow: visible;
+    }
+
+    .calendar-day.marked svg path {
+      fill: none;
+      stroke: #9B2929;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .calendar-divider {
+      width: 55px;
+      height: 1px;
+      background: #C5A059;
+      margin: 30px auto;
+    }
+
+   /* WEDDING ALBUM */
+.wedding-album {
+  background: #780909;
+  color: #fff;
+  padding: 28px 10px 30px;
+  text-align: center;
+}
+
+.album-main-photo {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.album-main-photo img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.album-photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.album-photo-grid img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.album-photo-full {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.album-photo-full img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- HERO -->
+  <header class="hero-photo-wrap">
+    <img src="img/IMG_1027.jpg" alt="Anh Quốc & Thanh Xuyên">
+    <div class="hero-ribbon">
+      <span class="wedding-word">Wedding</span>
+      <div class="couple-title">ANH QUỐC &amp; THANH XUYÊN</div>
+      <div class="wedding-date">01.01.2027</div>
+    </div>
+  </header>
+
+  <!-- QUOTE -->
+  <div class="quote-block">
+    <p class="quote-text">
+      “Hôn nhân là chuyện cả đời,<br>
+      Yêu người vừa ý, cưới người mình thương...”
+    </p>
+    <div class="vertical-line"></div>
+  </div>
+
+  <!-- MINI GALLERY -->
+  <div class="mini-gallery">
+    <img src="img/IMG_1290.jpg" alt="Ảnh cưới 1">
+    <img src="img/IMG_0840.jpg" alt="Ảnh cưới 2">
+    <img src="img/IMG_1084.jpg" alt="Ảnh cưới 3">
+  </div>
+
+  <div class="calendar-wrapper">
+    <div class="calendar-grid">
+      <div class="weekday">MON</div>
+      <div class="weekday">TUE</div>
+      <div class="weekday">WED</div>
+      <div class="weekday">THU</div>
+      <div class="weekday">FRI</div>
+      <div class="weekday">SAT</div>
+      <div class="weekday">SUN</div>
+
+      <div></div>
+      <div class="calendar-day">1</div>
+      <div class="calendar-day">2</div>
+      <div class="calendar-day">3</div>
+      <div class="calendar-day">4</div>
+      <div class="calendar-day">5</div>
+      <div class="calendar-day">6</div>
+
+      <div class="calendar-day">7</div>
+      <div class="calendar-day">8</div>
+      <div class="calendar-day">9</div>
+      <div class="calendar-day">10</div>
+      <div class="calendar-day">11</div>
+      <div class="calendar-day">12</div>
+      <div class="calendar-day">13</div>
+
+      <div class="calendar-day">14</div>
+      <div class="calendar-day">15</div>
+      <div class="calendar-day">16</div>
+      <div class="calendar-day">17</div>
+      <div class="calendar-day">18</div>
+      <div class="calendar-day">19</div>
+      <div class="calendar-day">20</div>
+
+      <div class="calendar-day">21</div>
+      <div class="calendar-day">22</div>
+      <div class="calendar-day">23</div>
+      <div class="calendar-day">24</div>
+      <div class="calendar-day">25</div>
+      <div class="calendar-day">26</div>
+      <div class="calendar-day">27</div>
+
+      <div class="calendar-day">28</div>
+
+      <!-- 29/12/2026 -->
+      <div class="calendar-day marked">
+        <span class="day-number">29</span>
+        <svg viewBox="0 0 40 36">
+          <path d="M20 33 C16 29 3 19 3 11 C3 1 15 0 20 9 C25 0 37 1 37 11 C37 19 24 29 20 33Z"/>
+        </svg>
+      </div>
+
+      <div class="calendar-day">30</div>
+      <div class="calendar-day">31</div>
+
+      <!-- 01/01/2027 -->
+      <div class="calendar-day marked">
+        <span class="day-number">1</span>
+        <svg viewBox="0 0 40 36">
+          <path d="M20 33 C16 29 3 19 3 11 C3 1 15 0 20 9 C25 0 37 1 37 11 C37 19 24 29 20 33Z"/>
+        </svg>
+      </div>
+
+      <div></div>
+      <div></div>
+    </div>
+  </div>
+
+  <!-- FAMILY -->
+  <section style="padding-top: 12px;">
+    <h2 class="section-title">Trân Trọng Kính Mời</h2>
+    <div class="divider"></div>
+
+    <p style="font-size: 14px; color: var(--text-muted);">
+      Tới dự buổi tiệc chung vui cùng gia đình chúng tôi
+    </p>
+
+    <div class="family-grid">
+      <div class="family-box">
+        <h4>NHÀ TRAI</h4>
+        <p>Ông: <strong>Huỳnh Văn Anh</strong></p>
+        <p>Bà: <strong>Võ Thị Thứ</strong></p>
+        <p style="font-size: 12px; color: #777; margin-top: 4px;">Gia Lai</p>
+      </div>
+
+      <div class="family-box">
+        <h4>NHÀ GÁI</h4>
+        <p>Ông: <strong>Lê Thanh Tường</strong></p>
+        <p>Bà: <strong>Đào Thị Thảo</strong></p>
+        <p style="font-size: 12px; color: #777; margin-top: 4px;">Gia Lai</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUPLE STORY -->
+  <section class="couple-story-section">
+    <div class="polaroid-stage">
+
+      <!-- GROOM -->
+      <div class="polaroid-row top-row">
+        <div class="polaroid-frame left-tilt">
+          <img src="img/IMG_0961.jpg" alt="Chú rể Anh Quốc">
+        </div>
+
+        <div class="role-label-box groom-box">
+          <span class="role-script">Chú rể</span>
+          <div class="role-name-groom">Anh Quốc</div>
+        </div>
+      </div>
+
+      <!-- WAX SEAL -->
+      <div class="wax-seal-emblem" aria-hidden="true">
+        <svg viewBox="0 0 180 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 128 C64 96, 108 62, 148 28" stroke="#5E6E33" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M36 135 C72 102, 112 68, 154 34" stroke="#758742" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M132 34 C144 12, 170 8, 172 28 C164 24, 150 32, 138 40 Z" fill="#3D1226"/>
+          <path d="M122 44 C132 24, 155 20, 158 36 C150 34, 138 40, 128 48 Z" fill="#541934"/>
+          <circle cx="80" cy="96" r="4" fill="#FAF6F0"/>
+          <circle cx="77" cy="105" r="3.8" fill="#FFFDF9"/>
+          <circle cx="83" cy="108" r="3.5" fill="#F3ECE2"/>
+          <circle cx="79" cy="116" r="3.5" fill="#FAF6F0"/>
+          <path d="M73 112 L71 134 M76 114 L75 136" stroke="#6F823D" stroke-width="2.2" stroke-linecap="round"/>
+          <ellipse cx="90" cy="68" rx="22" ry="27" fill="#9E6E3C"/>
+          <ellipse cx="90" cy="68" rx="17.5" ry="22" fill="#C4935E" stroke="#7D5227" stroke-width="1.5"/>
+          <circle cx="67" cy="64" r="4.5" fill="#7A1C1C"/>
+          <circle cx="64" cy="72" r="4" fill="#521010"/>
+          <circle cx="71" cy="78" r="4.5" fill="#8E2430"/>
+          <circle cx="66" cy="84" r="3.8" fill="#631520"/>
+          <path d="M68 58 C64 49, 71 45, 74 54 Z" fill="#FFFDF9"/>
+          <ellipse cx="86" cy="63" rx="4.5" ry="3" transform="rotate(-25 86 63)" fill="#4A1525"/>
+          <ellipse cx="94" cy="69" rx="4.5" ry="3" transform="rotate(20 94 69)" fill="#4A1525"/>
+        </svg>
+      </div>
+
+      <!-- BRIDE -->
+      <div class="polaroid-row bottom-row">
+        <div class="role-label-box bride-box">
+          <span class="role-script">Cô dâu</span>
+          <div class="role-name-bride">THANH XUYÊN</div>
+        </div>
+
+        <div class="polaroid-frame right-tilt">
+          <img src="img/IMG_1440.jpg" alt="Cô dâu Thanh Xuyên">
+        </div>
+      </div>
+    </div>
+
+    <p class="love-story-text">
+      Tình yêu của anh và em là một hành trình kỳ diệu, vượt qua bao thử thách để cùng nhau bước đến ngày trọng đại – đám cưới của chúng mình.<br>
+      Đám cưới này là lời cam kết chân thành, là sự bắt đầu của một chương mới – nơi chúng ta cùng vun đắp tổ ấm, cùng sẻ chia mọi vui buồn và cùng nắm tay nhau đi đến cuối con đường mang tên hạnh phúc.
+    </p>
+  </section>
+
+  <!-- WEDDING ALBUM -->
+  <section class="wedding-album">
+    <p class="album-description">
+      Album lưu giữ những khoảnh khắc đẹp nhất trong hành trình
+      tình yêu của chúng mình. Từ những ánh mắt đầu tiên,
+      những cái nắm tay dịu dàng đến những nụ cười hạnh phúc.
+      Mỗi bức ảnh là một kỷ niệm đáng trân trọng, ghi dấu
+      chặng đường chúng mình đã cùng nhau đi qua.
+      Và hôm nay, trước sự chứng kiến của gia đình và bạn bè,
+      chúng mình cùng viết tiếp câu chuyện tình yêu mang tên hạnh phúc.
+    </p>
+
+    <div class="album-main-photo">
+      <img src="img/IMG_1086.jpg" alt="Khoảnh khắc hạnh phúc của Anh Quốc và Thanh Xuyên">
+    </div>
+
+    <div class="album-photo-grid">
+      <img src="img/IMG_0594.jpg" alt="Kỷ niệm tình yêu 1">
+      <img src="img/IMG_0177.jpg" alt="Kỷ niệm tình yêu 2">
+    </div>
+
+    <div class="album-photo-full">
+      <img src="img/IMG_0522.jpg" alt="Khoảnh khắc yêu thương">
+    </div>
+
+    <div class="album-photo-grid">
+      <img src="img/IMG_0311.jpg" alt="Kỷ niệm tình yêu 1">
+      <img src="img/IMG_0681.jpg" alt="Kỷ niệm tình yêu 2">
+    </div>
+    <div class="album-photo-full">
+      <img src="img/IMG_1313.jpg" alt="Khoảnh khắc yêu thương">
+    </div>
+
+    <div class="album-photo-grid">
+      <img src="img/IMG_0915.jpg" alt="Kỷ niệm tình yêu 1">
+      <img src="img/IMG_0578.jpg" alt="Kỷ niệm tình yêu 2">
+    </div>
+
+    <p class="album-caption">
+      Anh Quốc & Thanh Xuyên – Mãi mãi bên nhau ♥
+    </p>
+  </section>
+
+  <!-- EVENT -->
+  <section style="padding-top: 10px; padding-bottom: 16px;">
+    <div class="event-card">
+      <h3 class="font-serif" style="color: var(--primary-red); font-size: 22px;">
+        LỄ VU QUY
+      </h3>
+
+      <p class="event-time">VÀO LÚC 10:00 • THỨ BA</p>
+      <div class="event-date-big">29 . 12 . 2027</div>
+
+      <p style="font-size: 13px; font-style: italic; color: var(--text-muted);">
+        (Tức ngày 21 tháng 11 năm Bính Ngọ)
+      </p>
+
+      <p style="font-size: 14px; margin-top: 12px; font-weight: 500;">
+        TẠI TƯ GIA NHÀ GÁI
+      </p>
+
+      <p style="font-size: 13px; color: #555;">
+        TRỤ SỞ THÔN AN LONG 1
+      </p>
+
+      <div class="btn-row">
+        <a href="https://maps.app.goo.gl/zn28hKjqQpodqYDq6?g_st=ac"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn-outline">
+          XEM CHỈ ĐƯỜNG
+        </a>
+
+        <button type="button" id="openQrBtn" class="btn-gold">
+          QR CHUYỂN TIỀN MỪNG
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section class="rsvp-section">
+    <h2 class="section-title">Sổ Lưu Bút &amp; Xác Nhận</h2>
+    <div class="divider"></div>
+
+    <p style="font-size: 13px; margin-bottom: 20px; opacity: 0.9;">
+      Hãy xác nhận sự có mặt và gửi những lời chúc tốt đẹp nhất đến chúng mình nhé!
+    </p>
+
+    <form id="wishForm">
+      <div class="form-group">
+        <input
+          type="text"
+          id="guestName"
+          class="form-control"
+          placeholder="Tên của Quý Khách *"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <select id="attendance" class="form-control" required>
+          <option value="true">Tôi sẽ tham dự</option>
+          <option value="false">Xin lỗi! Tôi không thể tham dự</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <textarea
+          id="guestWish"
+          class="form-control"
+          rows="3"
+          placeholder="Nhập lời chúc của Quý Khách *"
+          required
+        ></textarea>
+      </div>
+
+      <button type="submit" id="submitBtn" class="btn-submit">
+        Gửi Lời Chúc &amp; Xác Nhận
+      </button>
+    </form>
+  </section>
+
+</div>
+
+<!-- QR MODAL -->
+<div id="qrModal" class="qr-modal" aria-hidden="true">
+  <div class="qr-card">
+    <button type="button" id="closeQrBtn" class="qr-close" aria-label="Đóng">
+      &times;
+    </button>
+
+    <h3>Hộp Mừng Cưới</h3>
+    <p class="qr-sub">
+      Quét mã QR bên dưới để gửi mừng cưới đến cô dâu chú rể
+    </p>
+
+    <div class="qr-img-box">
+      <img src="img/qr.jpg" alt="Mã QR Mừng Cưới">
+    </div>
+  </div>
+</div>
+
+<!-- NHẠC NỀN -->
+<audio id="weddingMusic" autoplay loop preload="auto">
+  <source src="music.mp3" type="audio/mpeg">
+  Trình duyệt của bạn không hỗ trợ phát nhạc.
+</audio>
+
+<button type="button" id="musicBtn" class="music-btn" aria-label="Bật hoặc tắt nhạc">
+  <span class="music-icon">♪</span>
+  <span id="musicLabel">Đang tải nhạc...</span>
+</button>
+
+<!-- AUTO SCROLL -->
+<button type="button" id="toggleScrollBtn" class="auto-scroll-btn">
+  Tạm dừng cuộn
+</button>
+
+<!-- QR SCRIPT -->
+<script>
+(() => {
+  const openQrBtn = document.getElementById("openQrBtn");
+  const closeQrBtn = document.getElementById("closeQrBtn");
+  const qrModal = document.getElementById("qrModal");
+
+  openQrBtn.addEventListener("click", () => {
+    qrModal.classList.add("open");
+    qrModal.setAttribute("aria-hidden", "false");
+  });
+
+  function closeModal() {
+    qrModal.classList.remove("open");
+    qrModal.setAttribute("aria-hidden", "true");
+  }
+
+  closeQrBtn.addEventListener("click", closeModal);
+
+  qrModal.addEventListener("click", (e) => {
+    if (e.target === qrModal) closeModal();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeModal();
+  });
+})();
+</script>
+
+<!-- MUSIC SCRIPT -->
+<script>
+(() => {
+  const music = document.getElementById("weddingMusic");
+  const musicBtn = document.getElementById("musicBtn");
+  const musicLabel = document.getElementById("musicLabel");
+
+  if (!music || !musicBtn || !musicLabel) {
+    console.error("Không tìm thấy phần tử phát nhạc.");
+    return;
+  }
+
+  function updateMusicButton() {
+    const playing = !music.paused && !music.ended;
+    musicLabel.textContent = playing ? "Tắt nhạc" : "Bật nhạc";
+    musicBtn.classList.toggle("playing", playing);
+    musicBtn.setAttribute(
+      "aria-label",
+      playing ? "Tắt nhạc nền" : "Bật nhạc nền"
+    );
+  }
+
+  async function playMusic() {
+    try {
+      await music.play();
+      updateMusicButton();
+      return true;
+    } catch (error) {
+      updateMusicButton();
+      console.log(
+        "Trình duyệt chưa cho phép tự phát nhạc. Nhạc sẽ phát sau lần chạm đầu tiên.",
+        error
+      );
+      return false;
+    }
+  }
+
+  function pauseMusic() {
+    music.pause();
+    updateMusicButton();
+  }
+
+  // Thử tự phát ngay khi trang tải xong.
+  // Nếu trình duyệt chặn autoplay, các thao tác bên dưới sẽ phát nhạc
+  // ngay khi khách chạm/click lần đầu vào trang.
+  window.addEventListener("load", () => {
+    playMusic();
+  });
+
+  // Không dùng listener ẩn danh để có thể gỡ đúng listener sau khi phát.
+  async function startAfterFirstInteraction(event) {
+    // Nếu khách nhấn chính nút nhạc thì để click handler xử lý,
+    // tránh trường hợp vừa bật ở pointerdown rồi click lại tắt nhạc.
+    if (event && event.target && event.target.closest("#musicBtn")) {
+      return;
+    }
+
+    if (music.paused) {
+      const started = await playMusic();
+
+      if (started) {
+        document.removeEventListener("pointerdown", startAfterFirstInteraction);
+        document.removeEventListener("keydown", startAfterFirstInteraction);
+      }
+    }
+  }
+
+  document.addEventListener("pointerdown", startAfterFirstInteraction);
+  document.addEventListener("keydown", startAfterFirstInteraction);
+
+  // Nút bật/tắt nhạc.
+  musicBtn.addEventListener("click", async () => {
+    if (music.paused) {
+      await playMusic();
+    } else {
+      pauseMusic();
+    }
+  });
+
+  // Đồng bộ trạng thái nút nếu nhạc được phát/tạm dừng từ trình duyệt.
+  music.addEventListener("play", updateMusicButton);
+  music.addEventListener("pause", updateMusicButton);
+  music.addEventListener("ended", updateMusicButton);
+
+  music.addEventListener("error", () => {
+    musicLabel.textContent = "Lỗi file nhạc";
+    musicBtn.classList.remove("playing");
+    console.error("Không tải được file img/music.mp3. Hãy kiểm tra tên và vị trí file.");
+  });
+
+  updateMusicButton();
+})();
+</script>
+
+<!-- AUTO SCROLL SCRIPT -->
+<script>
+(() => {
+  const toggleBtn = document.getElementById("toggleScrollBtn");
+
+  let isAutoScrolling = true;
+  let scrollTimer = null;
+  let resumeTimer = null;
+
+  function updateBtnLabel() {
+    toggleBtn.textContent = isAutoScrolling
+      ? "Tạm dừng cuộn"
+      : "Tự cuộn trang";
+  }
+
+  function stopAutoScroll(temporary = false) {
+    isAutoScrolling = false;
+
+    clearInterval(scrollTimer);
+    scrollTimer = null;
+
+    updateBtnLabel();
+
+    if (temporary) {
+      clearTimeout(resumeTimer);
+
+      resumeTimer = setTimeout(() => {
+        startAutoScroll();
+      }, 5000);
+    }
+  }
+
+  function startAutoScroll() {
+    clearTimeout(resumeTimer);
+    clearInterval(scrollTimer);
+
+    isAutoScrolling = true;
+    updateBtnLabel();
+
+    scrollTimer = setInterval(() => {
+      if (!isAutoScrolling) return;
+
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+      if (window.scrollY >= maxScroll - 1) {
+        stopAutoScroll(false);
+        return;
+      }
+
+      window.scrollBy(0, 1);
+    }, 28);
+  }
+
+  toggleBtn.addEventListener("click", () => {
+    if (isAutoScrolling) {
+      stopAutoScroll(false);
+    } else {
+      startAutoScroll();
+    }
+  });
+
+  ["wheel", "touchstart"].forEach((evt) => {
+    window.addEventListener(evt, () => {
+      if (isAutoScrolling) stopAutoScroll(true);
+    }, { passive: true });
+  });
+
+  document.querySelectorAll("input, textarea, select").forEach((el) => {
+    el.addEventListener("focus", () => {
+      stopAutoScroll(false);
+    });
+  });
+
+  window.addEventListener("load", () => {
+    setTimeout(startAutoScroll, 1200);
+  });
+})();
+</script>
+
+<!-- FIREBASE REALTIME DATABASE -->
+<script type="module">
+  import { initializeApp }
+    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+  import {
+    getDatabase,
+    ref,
+    set,
+    get
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAhKPSou7RAEpkdQqu77bDlv__z0n__h9Y",
+    authDomain: "btlon-6b4fa.firebaseapp.com",
+    databaseURL: "https://btlon-6b4fa-default-rtdb.firebaseio.com",
+    projectId: "btlon-6b4fa",
+    storageBucket: "btlon-6b4fa.firebasestorage.app",
+    messagingSenderId: "924359673932",
+    appId: "1:924359673932:web:e5297eb85f490e059f8ce9",
+    measurementId: "G-Z5R9EL4437"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+  const nhaGaiRef = ref(db, "NhaGai");
+
+  const wishForm = document.getElementById("wishForm");
+  const submitBtn = document.getElementById("submitBtn");
+
+  async function getNextIndex() {
+    const snapshot = await get(nhaGaiRef);
+
+    if (!snapshot.exists()) return 1;
+
+    const val = snapshot.val();
+    let maxNum = 0;
+
+    if (Array.isArray(val)) {
+      val.forEach((item, idx) => {
+        if (item && typeof item === "object") {
+          maxNum = Math.max(maxNum, idx + 1);
+        }
+      });
+    } else if (val && typeof val === "object") {
+      Object.keys(val).forEach((key) => {
+        const num = parseInt(key, 10);
+
+        if (!Number.isNaN(num) && num > maxNum) {
+          maxNum = num;
+        }
+      });
+    }
+
+    return maxNum + 1;
+  }
+
+  wishForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const ten = document.getElementById("guestName").value.trim();
+    const thamdu =
+      document.getElementById("attendance").value === "true";
+    const loichuc = document.getElementById("guestWish").value.trim();
+
+    if (!ten || !loichuc) return;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Đang gửi...";
+
+    try {
+      const nextIdx = await getNextIndex();
+
+      await set(ref(db, `NhaGai/${nextIdx}`), {
+        loichuc: loichuc,
+        ten: ten,
+        thamdu: thamdu
+      });
+
+      wishForm.reset();
+      alert("Cảm ơn bạn đã gửi lời chúc và xác nhận!");
+    } catch (error) {
+      console.error("Lỗi khi gửi lời chúc:", error);
+      alert("Có lỗi xảy ra, vui lòng kiểm tra lại Firebase Rules!");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Gửi Lời Chúc & Xác Nhận";
+    }
+  });
+</script>
+
+</body>
+</html>

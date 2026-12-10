@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danh Sách Lời Chúc & Tham Dự - Anh Quốc & Thanh Xuyên</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Thư viện SheetJS xuất file .xlsx chuẩn -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
+  <style>
+    :root {
+      --primary-red: #7A1C1C;
+      --dark-red: #521010;
+      --bg-cream: #FAF5EE;
+      --gold-accent: #C5A059;
+      --text-dark: #2C2222;
+      --text-muted: #6E5D5D;
+      --border-soft: #E6D8C5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      padding: 28px 16px 50px;
+      line-height: 1.5;
+    }
+
+    .page-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(82, 16, 16, 0.08);
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+    }
+
+    .top-banner {
+      background: linear-gradient(135deg, var(--dark-red), var(--primary-red));
+      color: #FFF8EB;
+      padding: 28px 24px;
+      text-align: center;
+      border-bottom: 3px solid var(--gold-accent);
+    }
+
+    .top-banner h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .top-banner p {
+      font-size: 13px;
+      color: #F3D9B1;
+    }
+
+    .content {
+      padding: 24px;
+    }
+
+    /* Thống kê nhanh */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-card .num {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary-red);
+      display: block;
+    }
+
+    .stat-card .label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Thanh công cụ lọc & xuất Excel */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .input-control, .select-control {
+      padding: 10px 12px;
+      border: 1px solid #D5C4AE;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text-dark);
+      background: #fff;
+    }
+
+    .input-control {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .btn-excel {
+      background: #1E6F43;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.25s;
+      white-space: nowrap;
+    }
+
+    .btn-excel:hover:not(:disabled) {
+      background: #165432;
+    }
+
+    .btn-excel:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Bảng dữ liệu */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    thead {
+      background: var(--primary-red);
+      color: #FFF8EB;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #EFE5D8;
+      vertical-align: top;
+    }
+
+    th {
+      font-weight: 600;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #FCF9F4;
+    }
+
+    tbody tr:hover {
+      background-color: #F7EFE3;
+    }
+
+    .col-stt {
+      width: 60px;
+      text-align: center;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .col-name {
+      width: 200px;
+      font-weight: 600;
+      color: var(--primary-red);
+    }
+
+    .col-status {
+      width: 165px;
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .badge-yes {
+      background: #E6F4EA;
+      color: #137333;
+    }
+
+    .badge-no {
+      background: #EFEFEF;
+      color: #5F6368;
+    }
+
+    .col-wish {
+      white-space: pre-line;
+      color: #333;
+      min-width: 220px;
+    }
+
+    .empty-row {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .content {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrap">
+    <header class="top-banner">
+      <h1>Danh Sách Lời Chúc &amp; Tham Dự</h1>
+      <p>Lễ Thành Hôn Anh Quốc &amp; Thanh Xuyên • 01.01.2027</p>
+    </header>
+
+    <main class="content">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="num" id="totalCount">0</span>
+          <span class="label">Tổng lời chúc</span>
+        </div>
+        <div class="stat-card">
+          <span class="num" id="attendCount">0</span>
+          <span class="label">Sẽ tham dự</span>
+        </div>
+        <div class="stat-card">
+          <span class="num" id="absentCount">0</span>
+          <span class="label">Không thể tham dự</span>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group">
+          <input type="text" id="searchInput" class="input-control" placeholder="Tìm theo tên hoặc lời chúc..." />
+          <select id="filterStatus" class="select-control">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="yes">Sẽ tham dự</option>
+            <option value="no">Không thể tham dự</option>
+          </select>
+        </div>
+        <button type="button" id="exportExcelBtn" class="btn-excel" disabled>Xuất Excel (.xlsx)</button>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-stt">STT</th>
+              <th class="col-name">Tên khách mời</th>
+              <th class="col-status">Trạng thái</th>
+              <th class="col-wish">Lời chúc</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr>
+              <td colspan="4" class="empty-row">Đang tải dữ liệu từ Firebase...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAhKPSou7RAEpkdQqu77bDlv__z0n__h9Y",
+      authDomain: "btlon-6b4fa.firebaseapp.com",
+      databaseURL: "https://btlon-6b4fa-default-rtdb.firebaseio.com",
+      projectId: "btlon-6b4fa",
+      storageBucket: "btlon-6b4fa.firebasestorage.app",
+      messagingSenderId: "924359673932",
+      appId: "1:924359673932:web:e5297eb85f490e059f8ce9",
+      measurementId: "G-Z5R9EL4437"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const nhaGaiRef = ref(db, "NhaGai");
+
+    const tableBody = document.getElementById("tableBody");
+    const searchInput = document.getElementById("searchInput");
+    const filterStatus = document.getElementById("filterStatus");
+    const exportExcelBtn = document.getElementById("exportExcelBtn");
+    const totalCountEl = document.getElementById("totalCount");
+    const attendCountEl = document.getElementById("attendCount");
+    const absentCountEl = document.getElementById("absentCount");
+
+    let allRecords = [];
+    let filteredRecords = [];
+
+    function escapeHTML(str) {
+      if (!str) return "";
+      return String(str).replace(/[&<>'"]/g, tag => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "'": "&#39;",
+        '"': "&quot;"
+      }[tag]));
+    }
+
+    function updateStats(records) {
+      const yesCount = records.filter(r => r.thamdu === true).length;
+      const noCount = records.filter(r => r.thamdu !== true).length;
+      totalCountEl.textContent = records.length;
+      attendCountEl.textContent = yesCount;
+      absentCountEl.textContent = noCount;
+    }
+
+    function renderTable() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      const statusFilter = filterStatus.value;
+
+      filteredRecords = allRecords.filter(item => {
+        const matchStatus =
+          statusFilter === "all" ||
+          (statusFilter === "yes" && item.thamdu === true) ||
+          (statusFilter === "no" && item.thamdu !== true);
+
+        const matchText =
+          !keyword ||
+          item.ten.toLowerCase().includes(keyword) ||
+          item.loichuc.toLowerCase().includes(keyword);
+
+        return matchStatus && matchText;
+      });
+
+      exportExcelBtn.disabled = filteredRecords.length === 0;
+      tableBody.innerHTML = "";
+
+      if (filteredRecords.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="4" class="empty-row">Không có dữ liệu phù hợp.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      filteredRecords.forEach((item, index) => {
+        const isYes = item.thamdu === true;
+        const badgeHtml = isYes
+          ? '<span class="badge badge-yes">Sẽ tham dự</span>'
+          : '<span class="badge badge-no">Không thể tham dự</span>';
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="col-stt">${index + 1}</td>
+          <td class="col-name">${escapeHTML(item.ten)}</td>
+          <td class="col-status">${badgeHtml}</td>
+          <td class="col-wish">${escapeHTML(item.loichuc)}</td>
+        `;
+        tableBody.appendChild(tr);
+      });
+    }
+
+    // Xuất danh sách đang hiển thị (hoặc toàn bộ nếu chưa lọc) ra file .xlsx
+    exportExcelBtn.addEventListener("click", () => {
+      if (filteredRecords.length === 0 || typeof XLSX === "undefined") return;
+
+      const rowsForExcel = filteredRecords.map((item, idx) => ({
+        "STT": idx + 1,
+        "Tên khách mời": item.ten,
+        "Trạng thái tham dự": item.thamdu === true ? "Sẽ tham dự" : "Không thể tham dự",
+        "Lời chúc": item.loichuc
+      }));
+
+      const worksheet = XLSX.utils.json_to_sheet(rowsForExcel);
+      worksheet["!cols"] = [
+        { wch: 6 },
+        { wch: 24 },
+        { wch: 22 },
+        { wch: 50 }
+      ];
+
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, "DanhSachLoiChuc");
+      XLSX.writeFile(workbook, "Danh-sach-loi-chuc-NhaGai.xlsx");
+    });
+
+    searchInput.addEventListener("input", renderTable);
+    filterStatus.addEventListener("change", renderTable);
+
+    // Lắng nghe realtime từ NhaGai
+    onValue(nhaGaiRef, (snapshot) => {
+      const data = snapshot.val();
+
+      if (!data) {
+        allRecords = [];
+        updateStats([]);
+        renderTable();
+        return;
+      }
+
+      const rawItems = Array.isArray(data)
+        ? data.map((val, idx) => ({ id: String(idx + 1), val }))
+        : Object.entries(data).map(([id, val]) => ({ id, val }));
+
+      allRecords = rawItems
+        .filter(({ val }) => val && typeof val === "object")
+        .map(({ id, val }) => ({
+          id,
+          ten: val.ten ? String(val.ten) : "Khách mời",
+          thamdu: val.thamdu === true,
+          loichuc: val.loichuc ? String(val.loichuc) : ""
+        }));
+
+      updateStats(allRecords);
+      renderTable();
+    }, (error) => {
+      console.error("Lỗi đọc dữ liệu Firebase:", error);
+      tableBody.innerHTML = `
+        <tr>
+          <td colspan="4" class="empty-row">Không thể tải dữ liệu (kiểm tra lại Firebase Rules).</td>
+        </tr>
+      `;
+    });
+  </script>
+
+</body>
+</html>
